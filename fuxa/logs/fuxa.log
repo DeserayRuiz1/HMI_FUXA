@@ -4834,3 +4834,44 @@ npm error A complete log of this run can be found in: /root/.npm/_logs/2026-11-2
 2026-12-07T09:37:16.500Z [info] daqstorage.connected-to-data '/usr/src/app/FUXA/server/_db/daq-data_0_20261207093716.db' database
 2026-12-07T09:37:17.490Z [info] alarmsstorage.connected-to /usr/src/app/FUXA/server/_appdata/alarms.fuxap.db database.
 2026-12-07T09:37:17.491Z [info] alarms.alarmstorage-init-successful!
+2026-12-07T09:40:14.584Z [info] FUXA V.1.3.6-3098
+2026-12-07T09:40:14.588Z [info] daqstorage: init successful!
+2026-12-07T09:40:14.635Z [info] api: init successful!
+2026-12-07T09:40:14.638Z [info] plugin-installed node-red 4.1.11
+2026-12-07T09:40:14.638Z [info] plugin-installed net-snmp 3.29.2
+2026-12-07T09:40:14.638Z [info] runtime init plugins successful!
+2026-12-07T09:40:14.639Z [info] currentstorage.connected-to /usr/src/app/FUXA/server/_db/currentTagReadings.db database
+2026-12-07T09:40:14.641Z [info] apiKeysStorage.connected /usr/src/app/FUXA/server/_appdata/apikeys.fuxap.db database
+2026-12-07T09:40:14.641Z [info] usrstorage.connected /usr/src/app/FUXA/server/_appdata/users.fuxap.db database
+2026-12-07T09:40:14.641Z [info] prjstorage.connected-to /usr/src/app/FUXA/server/_appdata/project.fuxap.db database
+2026-12-07T09:40:14.643Z [info] currentstorage init successful!
+2026-12-07T09:40:14.644Z [info] apikeys.apiKeysStorage-init successful!
+2026-12-07T09:40:14.644Z [info] runtime init apiKeys successful!
+2026-12-07T09:40:14.645Z [info] project.prjstorage-init-successful!
+2026-12-07T09:40:14.645Z [info] runtime init project successful!
+2026-12-07T09:40:14.645Z [info] runtime init scheduler services successful!
+2026-12-07T09:40:14.645Z [info] runtime init recipes successful!
+2026-12-07T09:40:14.646Z [info] users.usrstorage-init successful!
+2026-12-07T09:40:14.647Z [info] runtime init users successful!
+2026-12-07T09:40:14.647Z [info] FUXA init in  73ms.
+2026-12-07T09:40:14.662Z [info] daqstorage reset!
+2026-12-07T09:40:14.663Z [info] 'FUXA Server' data loaded (0)
+2026-12-07T09:40:14.663Z [info] 'FUXA Server' created
+2026-12-07T09:40:14.664Z [info] 'FUXA Server' start
+2026-12-07T09:40:14.665Z [info] alarms check start
+2026-12-07T09:40:14.665Z [info] notificator check start
+2026-12-07T09:40:14.665Z [info] scripts.start-checkstatus
+2026-12-07T09:40:14.665Z [info] jobs check start
+2026-12-07T09:40:14.666Z [info] FUXA started!
+2026-12-07T09:40:14.671Z [info] WebServer is running http://127.0.0.1:1881/
+2026-12-07T09:40:14.672Z [info] daqstorage.bind-daq-data '/usr/src/app/FUXA/server/_db/daq-data_0_20261207093716.db' database
+2026-12-07T09:40:14.672Z [info] daqstorage.bind-daq-data '/usr/src/app/FUXA/server/_db/daq-data_0_20261207094014.db' database
+2026-12-07T09:40:14.672Z [info] daqstorage.bind-daq-map '/usr/src/app/FUXA/server/_db/daq-map_0.db' database
+2026-12-07T09:40:14.673Z [info] 'FUXA Server' restored 0/0 values
+2026-12-07T09:40:14.673Z [info] daqstorage.check-to-archive-db-file '/usr/src/app/FUXA/server/_db/daq-data_0_20261207093716.db'
+2026-12-07T09:40:14.673Z [info] daqstorage.connected-to-map '/usr/src/app/FUXA/server/_db/daq-map_0.db' database
+2026-12-07T09:40:14.674Z [info] daqstorage.load-map successful! '0'
+2026-12-07T09:40:14.676Z [info] daqstorage.check-to-archive-db-file '/usr/src/app/FUXA/server/_db/daq-data_0_20261207093716.db' database deleted!
+2026-12-07T09:40:14.681Z [info] daqstorage.connected-to-data '/usr/src/app/FUXA/server/_db/daq-data_0_20261207094014.db' database
+2026-12-07T09:40:15.666Z [info] alarmsstorage.connected-to /usr/src/app/FUXA/server/_appdata/alarms.fuxap.db database.
+2026-12-07T09:40:15.668Z [info] alarms.alarmstorage-init-successful!
