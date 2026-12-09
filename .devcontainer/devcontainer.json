@@ -6,7 +6,7 @@
   "portsAttributes": {
     "1881": {
       "label": "Water SCADA - FUXA HMI",
-      "onAutoForward": "silent",
+      "onAutoForward": "openBrowser",
       "protocol": "http"
     }
   },

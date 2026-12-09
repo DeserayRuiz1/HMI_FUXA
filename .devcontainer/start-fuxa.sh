@@ -76,21 +76,10 @@ SCADA_URL=""
 
 if [[ -n "${CODESPACE_NAME:-}" ]]; then
     SCADA_URL="https://${CODESPACE_NAME}-1881.app.github.dev"
-fi
-
-if [[ -n "$SCADA_URL" && -n "${BROWSER:-}" ]]; then
-    log "Opening Water SCADA in your browser..."
-
-    if "$BROWSER" "$SCADA_URL"; then
-        log "Browser opening requested successfully."
-    else
-        log "WARNING: Browser could not be opened automatically."
-        log "Open manually: $SCADA_URL"
-    fi
+    log "FUXA is ready. Codespaces will open the forwarded port."
+    log "SCADA URL: $SCADA_URL"
 else
-    log "Browser launcher or Codespace URL unavailable."
-    log "Please open port 1881 from the Ports tab."
-    [[ -z "$SCADA_URL" ]] || log "$SCADA_URL"
+    log "Codespace URL unavailable. Open port 1881 from the Ports tab."
 fi
 
 echo ""
