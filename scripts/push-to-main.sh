@@ -23,9 +23,9 @@ BRANCH="$(git branch --show-current)"
 git remote get-url origin >/dev/null 2>&1 \
     || fail "GitHub remote origin is unavailable."
 
-# Require a clean staging area before beginning.
-git diff --cached --quiet \
-    || fail "Already-staged changes found. Review them first."
+# Previously staged changes are allowed.
+# The script will include them in the review and commit.
+log "Checking existing staged changes..."
 
 log "Checking GitHub synchronization..."
 git fetch origin main
@@ -34,20 +34,6 @@ if ! git merge-base --is-ancestor origin/main HEAD; then
     fail "Local main is behind or diverged from GitHub. Reconcile first."
 fi
 
-FUXA_WAS_RUNNING=false
-
-restart_fuxa() {
-    if [[ "$FUXA_WAS_RUNNING" == "true" ]]; then
-        log "Restarting FUXA..."
-        if docker compose up -d fuxa; then
-            log "FUXA restarted successfully."
-        else
-            log "WARNING: Please check FUXA with docker compose ps."
-        fi
-    fi
-}
-
-trap restart_fuxa EXIT
 
 # Stop FUXA only when database changes need saving.
 DB_CHANGES="$(git status --porcelain -- fuxa/appdata fuxa/db)"
@@ -59,7 +45,7 @@ if [[ -n "$DB_CHANGES" ]]; then
         | grep -Fxq fuxa; then
         log "Stopping FUXA for a consistent database backup..."
         docker compose stop fuxa
-        FUXA_WAS_RUNNING=true
+        log "FUXA will remain stopped after backup."
     fi
 fi
 
@@ -76,8 +62,13 @@ else
     log "Changes prepared for GitHub:"
     git --no-pager diff --cached --name-status
 
-    git diff --cached --check \
-        || fail "Whitespace check failed. Review staged changes."
+    if ! git diff --cached --check; then
+        log "ERROR: Whitespace validation failed."
+        log "Your staged changes have been preserved."
+        log "Fix the reported formatting issues and run this script again."
+        log "FUXA remains stopped until you restart it."
+        exit 1
+    fi
 
     MESSAGE="${1:-}"
 
@@ -96,6 +87,7 @@ else
         *)
             git reset
             log "Cancelled. Changes remain in your working files."
+            log "If FUXA is stopped, restart it using scripts/restart-fuxa.sh."
             exit 0
             ;;
     esac
@@ -120,4 +112,6 @@ REMOTE_COMMIT="$(git rev-parse origin/main)"
 echo ""
 echo "=================================================="
 log "SUCCESS: MAIN BRANCH UPDATED AND VERIFIED."
+log "FUXA was not restarted automatically."
+log "To restart it, run: bash scripts/restart-fuxa.sh"
 echo "=================================================="
