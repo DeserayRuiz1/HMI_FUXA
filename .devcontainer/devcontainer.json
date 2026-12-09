@@ -1,6 +1,8 @@
 {
   "name": "HMI_FUXA - Water SCADA",
-  "forwardPorts": [1881],
+  "forwardPorts": [
+    1881
+  ],
   "portsAttributes": {
     "1881": {
       "label": "Water SCADA - FUXA HMI",
@@ -8,5 +10,6 @@
       "protocol": "http"
     }
   },
-  "postStartCommand": "bash .devcontainer/start-fuxa.sh"
+  "postStartCommand": "bash .devcontainer/start-fuxa.sh",
+  "waitFor": "postStartCommand"
 }
