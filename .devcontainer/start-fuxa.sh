@@ -4,8 +4,10 @@ set -Eeuo pipefail
 LOG_FILE="/tmp/hmi-fuxa-startup.log"
 exec > >(tee "$LOG_FILE") 2>&1
 
+export TZ=America/Los_Angeles
+
 log() {
-    echo "[$(date '+%H:%M:%S')] $*"
+    echo "[$(date '+%Y-%m-%d %H:%M:%S %Z')] $*"
 }
 
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
@@ -13,6 +15,9 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 echo ""
 echo "=========================================="
 echo "       WATER SCADA - FUXA STARTUP"
+echo ""
+echo "PLEASE WAIT WHILE THE TERMINAL CONFIGURES..."
+echo "Initializing Water SCADA environment..."
 echo "=========================================="
 
 log "Checking Docker..."
@@ -76,10 +81,22 @@ SCADA_URL=""
 
 if [[ -n "${CODESPACE_NAME:-}" ]]; then
     SCADA_URL="https://${CODESPACE_NAME}-1881.app.github.dev"
-    log "FUXA is ready. Codespaces will open the forwarded port."
-    log "SCADA URL: $SCADA_URL"
+
+    if [[ -n "${BROWSER:-}" ]]; then
+        log "Opening Water SCADA in your browser..."
+
+        if "$BROWSER" "$SCADA_URL"; then
+            log "Browser opening requested successfully."
+        else
+            log "WARNING: Browser could not be opened."
+            log "Open manually: $SCADA_URL"
+        fi
+    else
+        log "Browser launcher unavailable."
+        log "Open manually: $SCADA_URL"
+    fi
 else
-    log "Codespace URL unavailable. Open port 1881 from the Ports tab."
+    log "Codespace URL unavailable."
 fi
 
 echo ""
