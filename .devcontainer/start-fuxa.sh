@@ -77,28 +77,6 @@ log "SUCCESS: FUXA returned HTTP 200."
 log "Allowing port forwarding to initialize..."
 sleep 4
 
-SCADA_URL=""
-
-if [[ -n "${CODESPACE_NAME:-}" ]]; then
-    SCADA_URL="https://${CODESPACE_NAME}-1881.app.github.dev"
-
-    if [[ -n "${BROWSER:-}" ]]; then
-        log "Opening Water SCADA in your browser..."
-
-        if "$BROWSER" "$SCADA_URL"; then
-            log "Browser opening requested successfully."
-        else
-            log "WARNING: Browser could not be opened."
-            log "Open manually: $SCADA_URL"
-        fi
-    else
-        log "Browser launcher unavailable."
-        log "Open manually: $SCADA_URL"
-    fi
-else
-    log "Codespace URL unavailable."
-fi
-
 echo ""
 echo "=========================================="
 echo "       WATER SCADA SYSTEM READY"
